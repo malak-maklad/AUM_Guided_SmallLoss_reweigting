@@ -4,7 +4,7 @@
 
 This repository contains the experiment notebook, exploratory data analysis (EDA) notebooks, exported experiment results, configuration files, and figures for a study of label-flipping noise in tabular classification.
 
-![Project overview](docs/project_overview.jpeg)
+![Project overview](docs/Project_Overview.jpeg)
 
 *Project overview illustration. For exact experimental settings and measured results, refer to the configuration JSON files, CSV summaries, and experiment figures included in this repository.*
 
@@ -73,8 +73,6 @@ The `EDA_Notebook/` directory contains the corresponding exploratory data analys
 
 ## 4. Experiment design in the supplied results
 
-The included full-mode configuration files specify:
-
 - **Attacks:** Uniform and Asymmetric.
 - **Noise rates:** 10%, 20%, and 30%.
 - **Random seeds:** 2026–2035 (10 seeds).
@@ -82,31 +80,26 @@ The included full-mode configuration files specify:
 - **Tuning:** shared XGBoost hyperparameter selection using 5-fold cross-validation over the two included attacks.
 - **Evaluation:** the clean holdout is reserved for final evaluation.
 
-**Important scope note:** the supplied notebook/results implement Uniform and Asymmetric attacks. They do not represent an Instance-Dependent attack experiment. The README intentionally describes only what is present in the supplied project files.
-
 ## 5. Repository structure
 
 ```text
 AUM-Guided-Small-Loss-Reweighting/
 │
-├── README.md
-├── AUM_SmallLoss_Fusion.ipynb
+├── EDA_Notebook/
 │
 ├── docs/
-│   └── project_overview.jpeg
 │
-├── EDA_Notebook/
-│   ├── mushroom_EDA.ipynb
-│   ├── satellite_preprocessing_visualization.ipynb
-│   └── Sensorless Drive Diagnosis EDA.ipynb
+├── mushrooms/
 │
-└── aum_small_loss_results/
-    ├── mushrooms/
-    │   └── full/
-    ├── satellite/
-    │   └── full/
-    └── sensorless_drive/
-        └── full/
+├── satellite/
+│
+├── sensorless_drive/
+│
+├── .gitignore
+│
+├── AUM_SmallLoss_Fusion.ipynb
+│
+└── README.md
 ```
 
 Each dataset's `full/` directory contains the exported configuration, trial-level results, summary tables, figures, tuning outputs, split indices, software-version information, and self-test report.
@@ -121,7 +114,6 @@ The notebook is designed to be run in **Google Colab** or a compatible Jupyter e
 4. Run the notebook cells in order.
 5. Check the generated output directory and configuration files after the run.
 
-The full experiment can take a substantial amount of time, particularly for larger datasets. Start with a small/quick run to verify the environment before launching a full run.
 
 ### Main software dependencies
 
@@ -152,7 +144,7 @@ The results folders contain several complementary output types:
 | `software_versions.json` | Recorded software versions. |
 | `development_diagnostics_only.csv` | Development-set diagnostic information. |
 
-Use the CSV summaries and exported figures when reporting numerical findings. Do not read values from the overview illustration as a substitute for the underlying result tables.
+
 
 ## 8. Reproducibility and evaluation notes
 
@@ -163,15 +155,12 @@ Use the CSV summaries and exported figures when reporting numerical findings. Do
 - `development_diagnostics_only.csv` is for post-hoc development diagnostics; it should not be treated as clean-holdout evaluation.
 - The recorded AUM definition is the mean probability margin over boosting rounds on the noisy development rows.
 
-## 9. Suggested citation
-
-If you use or discuss this repository in an academic report, cite the project repository and the original methodological sources that you have verified and used. Do not cite the proposed rank-fusion heuristic as an established published method.
 
 ## 10. Author
 
 **Malak Mahmoud Kamel**  
+**Waad Walid Mady**
 Computer Science Student — Artificial Intelligence
 
 ---
 
-*Prepared for academic project documentation. Please verify the final experiment configuration and result tables before submitting or quoting numerical conclusions.*
