@@ -1,0 +1,2 @@
+dataset,selection_metric,tuning_attacks,tuning_noise_rate,tuning_noise_seeds,cv,n_configurations,n_cv_fits,n_estimators_fixed,best_mean_macro_f1_both_attacks,max_depth,learning_rate,subsample,colsample_bytree,reg_lambda
+sensorless_drive,mean_of_uniform_and_asymmetric_5fold_cv_macro_f1,"uniform, asymmetric",0.2,"3026, 3027","StratifiedKFold(n_splits=5, shuffle=True, random_state=2026)",10,100,100,0.792515196834928,7,0.1,0.8,1.0,5.0
