@@ -1,0 +1,129 @@
+{
+  "dataset": "mushrooms",
+  "run_mode": "full",
+  "experiment_config": {
+    "dataset": "mushrooms",
+    "run_mode": "full",
+    "attacks": [
+      "uniform",
+      "asymmetric"
+    ],
+    "noise_rates": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035
+    ],
+    "split_seed": 2026,
+    "test_size": 0.2,
+    "quick_max_rows": null,
+    "tuning_enabled": true,
+    "tuning_noise_rate": 0.2,
+    "tuning_attacks": [
+      "uniform",
+      "asymmetric"
+    ],
+    "tuning_cv": 5,
+    "tuning_n_iter": 10
+  },
+  "task": "binary",
+  "n_classes": 2,
+  "n_rows_used": 8124,
+  "n_development": 6499,
+  "n_clean_holdout": 1625,
+  "attacks": [
+    "uniform",
+    "asymmetric"
+  ],
+  "noise_rates": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "n_seeds": 10,
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "split_seed": 2026,
+  "test_size": 0.2,
+  "quick_max_rows": null,
+  "noise_model": "Bernoulli(eta) flip per Development row; uniform: other class uniformly; asymmetric: (c+1) mod K",
+  "methods": [
+    "no_cleaning",
+    "aum_removal",
+    "small_loss_only",
+    "aum_small_loss_fusion"
+  ],
+  "hyperparameter_tuning": {
+    "enabled": true,
+    "method": "shared_10_configuration_5fold_cv_both_attacks",
+    "selection_metric": "mean_macro_f1_uniform_and_asymmetric",
+    "cv": 5,
+    "n_iter": 10,
+    "n_cv_fits": 100,
+    "tuning_attacks": [
+      "uniform",
+      "asymmetric"
+    ],
+    "tuning_noise_rate": 0.2,
+    "tuning_noise_seeds": {
+      "uniform": 3026,
+      "asymmetric": 3027
+    },
+    "data_used": "one fixed corrupted Development-label vector per attack",
+    "holdout_used": false,
+    "best_params": {
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0
+    },
+    "best_cv_macro_f1_mean": 0.7960186376798247
+  },
+  "xgboost_params": {
+    "n_estimators": 100,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "subsample": 0.9,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_jobs": 4
+  },
+  "first_pass_seed_offset": 5000,
+  "final_seed_offset": 10000,
+  "small_loss_weight_reference": 0.1,
+  "sensitivity_run": false,
+  "sensitivity_weights": null,
+  "aum_reweight_ablation_run": false,
+  "min_class_support_after_removal": 2,
+  "aum_definition": "mean over boosting rounds of p(observed) - max p(other); probability margins; in-sample on noisy Development rows",
+  "aum_removal_budget": "requested noise rate (Matched-Budget Adaptation; not AUMtree's own thresholding)",
+  "small_loss_fraction": "requested noise rate (oracle-rate); weight 0.1 for top-loss rows; no removal",
+  "fusion": "S = 0.5*(rank(-AUM) + rank(loss)); top eta*n -> weight 0.1; proposed experimental heuristic, not a published formula",
+  "sd_meaning": "sample SD (ddof=1) across seeds on one fixed split",
+  "leakage_policy": "holdout used only for final metrics; flip_mask used only for post-hoc Development diagnostics",
+  "satellite_note": "sat.trn + sat.tst concatenated, then this study's own stratified 80/20 split"
+}

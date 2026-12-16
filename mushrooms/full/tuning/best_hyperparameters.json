@@ -1,0 +1,35 @@
+{
+  "dataset": "mushrooms",
+  "selection_metric": "arithmetic_mean_of_uniform_and_asymmetric_5fold_cv_macro_f1",
+  "tuning_attacks": [
+    "uniform",
+    "asymmetric"
+  ],
+  "tuning_noise_rate": 0.2,
+  "tuning_noise_seeds": {
+    "uniform": 3026,
+    "asymmetric": 3027
+  },
+  "cv": {
+    "type": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 2026
+  },
+  "n_configurations": 10,
+  "n_cv_fits": 100,
+  "n_estimators_fixed": 100,
+  "best_mean_macro_f1_both_attacks": 0.7960186376798247,
+  "best_params": {
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "subsample": 0.9,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0
+  },
+  "data_used": "X_dev and two fixed attack-specific corrupted copies of y_dev_clean",
+  "validation_scoring_labels": "noisy labels in each CV validation fold",
+  "flip_masks_used_for_selection": false,
+  "final_test_used": false,
+  "same_best_params_for_all_main_conditions_and_methods": true
+}
